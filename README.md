@@ -20,7 +20,7 @@ Static site for altitudebaseballcamps.com, hosted free on GitHub Pages. Plain HT
 
 ## Pages
 - `index.html` home, `our-camps.html` the two camps, `for-coaches.html` the Coach Partner offer, `contact.html` the inquiry form, `404.html` the not-found page (GitHub Pages serves it automatically).
-- `for-coaches.html` carries its own styles in a `<style>` block scoped to `.fc`: a six-month "We handle / You handle" timeline, a plain-terms ledger, and the disclaimer. Its copy follows the locked contract (3 years, 33% of gross, no minimum payment, minimum camp hours and in-region exclusivity during the term, shortfall fee, renew at 25% or buy). Change the page and the contract together.
+- `for-coaches.html` carries its own styles in a `<style>` block scoped to `.fc`: a six-month "We handle / You handle" timeline, a "Straight answers" ledger with a "How it starts" step list, and the disclaimer. The contract is not final and an attorney reviews it before any coach signs, so the page states no percentages, term lengths, ownership, exclusivity or minimum hours. Its only money statements are "no minimum payment" and "we earn a share of registration revenue". Do not add terms until the owner says the contract is final.
 - `.sr` (in `style.css`) hides text visually but keeps it for screen readers; used for section headings that would look redundant and for the "We:" / "You:" labels in the timeline.
 - Do not name a page-scoped CSS class `.camp`; `style.css` already uses it for the Our Camps list.
 
