@@ -74,7 +74,7 @@ function show(pg,hash){
 function openDemo(d){prepare(d);show('index.html');}
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const m=document.getElementById('m'),btn=e.target.querySelector('button');m.textContent='';btn.disabled=true;btn.textContent='Opening';
-  try{site=await unlock(document.getElementById('pw').value)}catch(err){site=null;m.textContent='That password is not right. Try again.'}
+  try{site=await unlock(document.getElementById('pw').value.replace(/\D/g,''))}catch(err){site=null;m.textContent='That password is not right. Try again.'}
   btn.disabled=false;btn.textContent='Open';
   if(!site)return;
   const pick=document.getElementById('pick');pick.textContent='';
