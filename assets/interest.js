@@ -1,7 +1,7 @@
 /* Town interest pages: shared form handling.
    SIGNUP_URL: the Google Apps Script web app URL that writes each sign-up to the sign-up Sheet.
    META_PIXEL_ID: the Meta pixel ID. Leave '' to load no pixel. */
-const SIGNUP_URL = '';
+const SIGNUP_URL = 'https://script.google.com/a/macros/altitudebaseballcamps.com/s/AKfycbxnSJTiGv_1xY4emvA9hGrsagtw9334TqEVIa4acTkmQI8Qg7eAhRn48uzKoZPqEbu8/exec';
 const META_PIXEL_ID = '';
 
 (function () {
