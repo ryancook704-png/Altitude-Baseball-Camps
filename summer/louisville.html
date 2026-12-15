@@ -14,24 +14,35 @@
 .ti form{display:flex;gap:10px;max-width:460px;margin:0 auto}
 .ti form input[type=email]{flex:1;min-width:0}
 .ti form .btn{white-space:nowrap;padding:12px 22px}
+.ti form[hidden]{display:none}
 .ti .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ti .fine{font-size:.85rem;line-height:1.45;color:var(--mute);margin:14px auto 0;max-width:420px}
 .ti .fine a{color:inherit}
 .ti #jerr{color:#B94A22;font-size:.9rem;margin:10px 0 0}
 .ti #jerr:empty{display:none}
 .ti .thanks{outline:none;font:700 1.4rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
-.ti .thanks span{display:block;font:400 1rem/1.5 var(--body,inherit);text-transform:none;letter-spacing:0;color:var(--ink);margin-top:6px}
-@media(max-width:520px){.ti form{flex-direction:column}.ti form .btn{width:100%}}
+.ti .thanks span{display:block;font:400 1rem/1.5 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);margin-top:6px}
+.ti .share{margin:22px auto 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px;max-width:460px}
+.ti .share .sh{font:700 1.25rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--navy);margin:0 0 6px}
+.ti .share p{margin:0 0 14px;color:#2b3645;font-size:.98rem;line-height:1.45}
+.ti .sbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ti .sbtns .btn{padding:12px 20px}
+.ti .btn.alt{background:transparent;color:var(--clay)}
+.ti .share .cnt{margin:12px 0 0;font-size:.88rem;color:var(--mute)}
+.ti .share .cnt:empty{display:none}
+@media(max-width:520px){.ti form{flex-direction:column}.ti form .btn{width:100%}.ti .sbtns .btn{flex:1 1 100%}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/images/brand/altitude-lockup-dark.svg" alt="Altitude Baseball Camps" width="139" height="46"></a><nav><a href="/our-camps">Our Camps</a><a href="/for-coaches">For Coaches</a><a href="/contact">Contact</a></nav></div></header>
 <main id="main" class="ti"><div class="wrap"><div class="box"><img class="logo" src="/images/town-logos/louisville.png" alt="Louisville Baseball Camps" width="600" height="552"><h1 class="sr">Louisville Baseball Camps</h1>
 <p class="lead">Summer 2027 camps are in the works. Get an email if we launch in Louisville.</p>
-<form id="join" novalidate><input type="hidden" name="town" value="Louisville"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
+<form id="join" novalidate><input type="hidden" name="town" value="Louisville"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="ref">
 <div class="hp" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <label class="sr" for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn" type="submit">Notify me</button></form>
 <p id="jerr" role="alert"></p>
 <p class="thanks" id="jmsg" tabindex="-1" hidden>You're on the list<span>If we launch in Louisville, you'll be the first to hear.</span></p>
+<div class="share" id="share" hidden><p class="sh">10% off if we launch in Louisville</p><p>Text the link to friends. When 3 of them join, we'll email you a code for 10% off your first camp. <b>The code only counts if a camp launches in Louisville.</b></p>
+<div class="sbtns"><a class="btn" id="sms" href="#">Text friends</a><button class="btn alt" id="native" type="button" hidden>Share</button><button class="btn alt" id="copy" type="button">Copy link</button></div><p class="cnt" id="count"></p></div>
 <p class="fine">Free, and doesn't hold a spot. A camp in Louisville isn't confirmed yet. We use your email only to tell you about camps near you. <a href="/privacy">Privacy</a></p>
 </div></div></main>
 <footer><div class="wrap foot"><div class="fbrand"><img src="/images/brand/altitude-lockup-dark.svg" alt="Altitude Baseball Camps" width="151" height="50" loading="lazy"><p>&copy; <span id="y"></span> Altitude Baseball</p></div><div class="fcontact"><a href="mailto:info@altitudebaseballcamps.com">info@altitudebaseballcamps.com</a><a href="https://www.instagram.com/altitudebaseballcamps/" target="_blank" rel="noopener">Instagram</a></div></div></footer>

@@ -11,25 +11,48 @@ const META_PIXEL_ID = '';
   }
   const f = document.getElementById('join'); if (!f) return;
   const q = new URLSearchParams(location.search);
-  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k => { if (f.elements[k]) f.elements[k].value = (q.get(k) || '').slice(0, 100); });
-  const msg = document.getElementById('jmsg');
+  ['utm_source','utm_medium','utm_campaign','utm_content','ref'].forEach(k => { if (f.elements[k]) f.elements[k].value = (q.get(k) || '').slice(0, 100); });
+  const msg = document.getElementById('jmsg'), err = document.getElementById('jerr');
+  const town = f.elements.town.value;
+
+  function showShare(code, friends, needed) {
+    const box = document.getElementById('share'); if (!box) return;
+    const url = location.origin + location.pathname + (code ? '?ref=' + encodeURIComponent(code) : '');
+    const text = "We're trying to get a summer baseball camp in " + town + ". Join the list, it's free: " + url;
+    document.getElementById('sms').href = 'sms:?&body=' + encodeURIComponent(text);
+    const nat = document.getElementById('native');
+    if (navigator.share) { nat.hidden = false; nat.onclick = () => navigator.share({ text: text }).catch(() => {}); }
+    document.getElementById('copy').onclick = async () => {
+      try { await navigator.clipboard.writeText(url); document.getElementById('copy').textContent = 'Link copied'; } catch (e) { prompt('Copy your link', url); }
+    };
+    if (code) {
+      document.getElementById('count').textContent = friends >= needed
+        ? 'Your code is unlocked. Check your email. It counts only if a camp launches in ' + town + '.'
+        : 'Friends joined so far: ' + (friends || 0) + ' of ' + needed + '.';
+    }
+    box.hidden = false;
+  }
+
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (f.elements.website.value) return;            // spam trap
+    if (!f.elements.email.checkValidity()) { err.textContent = 'Enter a valid email.'; return; }
+    err.textContent = '';
     const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending';
     const data = new URLSearchParams(new FormData(f)); data.delete('website'); data.set('page', location.pathname);
-    if (!SIGNUP_URL) {                                 // not connected yet: hand the sign-up to the visitor's email app
+    if (!SIGNUP_URL) {                                 // not connected: hand the sign-up to the visitor's email app
       const body = [...data].map(([k, v]) => k + ': ' + v).join('\n');
-      location.href = 'mailto:info@altitudebaseballcamps.com?subject=' + encodeURIComponent('Summer camp list: ' + f.elements.town.value) + '&body=' + encodeURIComponent(body);
+      location.href = 'mailto:info@altitudebaseballcamps.com?subject=' + encodeURIComponent('Summer camp list: ' + town) + '&body=' + encodeURIComponent(body);
       btn.disabled = false; btn.textContent = 'Notify me'; return;
     }
-    try {
-      await fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: data });
-      if (window.fbq) fbq('track', 'Lead', { content_name: f.elements.town.value });
-      f.hidden = true; msg.hidden = false; msg.focus();
-    } catch (err) {
-      btn.disabled = false; btn.textContent = 'Notify me';
-      document.getElementById('jerr').textContent = 'That did not go through. Check your connection and try again.';
-    }
+    let res = null, r = null;
+    try { r = await fetch(SIGNUP_URL, { method: 'POST', body: data }); } catch (e1) { r = null; }
+    if (r) { try { res = await r.json(); } catch (e2) { res = { ok: true }; } }
+    else if (navigator.onLine !== false) res = { ok: true };   // the post usually lands even when the browser can't read the answer
+    else { btn.disabled = false; btn.textContent = 'Notify me'; err.textContent = 'That did not go through. Check your connection and try again.'; return; }
+    if (!res || res.ok === false) { btn.disabled = false; btn.textContent = 'Notify me'; err.textContent = 'Check your email address and try again.'; return; }
+    if (window.fbq) fbq('track', 'Lead', { content_name: town });
+    f.hidden = true; msg.hidden = false; msg.focus();
+    showShare(res.code, res.friends, res.needed || 3);
   });
 })();
