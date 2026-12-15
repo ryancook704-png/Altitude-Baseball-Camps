@@ -48,7 +48,7 @@ def page(town):
     if logo.exists():
         import struct
         w, h = struct.unpack('>II', logo.read_bytes()[16:24])
-        top = f'<img class="logo" src="/images/town-logos/{lslug}.png" alt="{lname}" width="{w}" height="{h}"><h1 class="sr">{lname}</h1>'
+        top = f'<img class="logo" src="/images/town-logos/{lslug}.png" alt="{lname}" width="{w}" height="{h}"' + (f' style="width:{w}px"' if w < 300 else '') + '>' + f'<h1 class="sr">{lname}</h1>'
     else:
         top = f'<h1>{t} Baseball Camps</h1>'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -95,6 +95,9 @@ def index_page():
 .tp li img{width:96px;height:auto}
 .tp .fine{font-size:.85rem;color:var(--mute);margin:26px 0 0}
 .tp #none{color:var(--mute)}
+.tp h2.run{font:700 1.15rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin:0 0 12px}
+.tp ul.live{margin-bottom:30px}
+.tp li em{font:600 .72rem/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#1f7a46;border-radius:999px;padding:5px 10px}
 @media(max-width:520px){.tp ul{grid-template-columns:1fr 1fr;gap:10px}.tp li img{width:84px}}
 </style>"""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -105,11 +108,12 @@ def index_page():
 <main id="main" class="tp"><div class="wrap"><h1>Summer 2027 baseball camps</h1>
 <p class="lead">We're planning camps in towns across Colorado. Pick your town to get an email if we launch there.</p>
 <label class="sr" for="q">Find your town</label><input id="q" type="search" placeholder="Find your town" autocomplete="off">
-<ul id="towns">{"".join(items)}</ul><p id="none" hidden>Don't see your town? Email <a href="mailto:info@altitudebaseballcamps.com">info@altitudebaseballcamps.com</a> and tell us where you are.</p>
+<h2 class="run">Running now</h2><ul class="live"><li data-n="boulder"><a href="https://boulderbaseballcamps.com" target="_blank" rel="noopener"><img src="/images/bbc-logo.png" alt="" width="120" height="110" loading="lazy"><span>Boulder</span><em>Running now</em></a></li></ul>
+<h2 class="run">Join a town's list</h2><ul id="towns">{"".join(items)}</ul><p id="none" hidden>Don't see your town? Email <a href="mailto:info@altitudebaseballcamps.com">info@altitudebaseballcamps.com</a> and tell us where you are.</p>
 <p class="fine">Free, and doesn't hold a spot. No camp on this page is confirmed yet. <a href="/privacy">Privacy</a></p></div></main>
 {footer}
 <script>document.getElementById("y").textContent=new Date().getFullYear();
-const q=document.getElementById("q"),li=[...document.querySelectorAll("#towns li")],none=document.getElementById("none");
+const q=document.getElementById("q"),li=[...document.querySelectorAll("#towns li, .live li")],none=document.getElementById("none");
 q.addEventListener("input",()=>{{const v=q.value.trim().toLowerCase();let n=0;li.forEach(l=>{{const m=l.dataset.n.includes(v);l.hidden=!m;n+=m}});none.hidden=n>0}});</script></body></html>
 '''
 (out/'index.html').write_text(index_page())
