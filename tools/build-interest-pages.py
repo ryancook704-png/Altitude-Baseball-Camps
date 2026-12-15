@@ -120,7 +120,7 @@ def index_page():
 </style>"""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Summer 2027 baseball camps | Altitude Baseball</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Summer 2027 baseball camps are in the works across Colorado. Pick your town to get an email if we launch there.">
-<meta property="og:title" content="Summer 2027 baseball camps"><meta property="og:description" content="Pick your town to get an email if we launch there."><meta property="og:type" content="website"><meta property="og:url" content="https://www.altitudebaseballcamps.com/summer">{og("summer.png", "Colorado town camp logos with the words Camp near you? Join the list")}
+<meta property="og:title" content="Summer 2027 baseball camps"><meta property="og:description" content="Pick your town to get an email if we launch there."><meta property="og:type" content="website"><meta property="og:url" content="https://www.altitudebaseballcamps.com/summer/"><link rel="canonical" href="https://www.altitudebaseballcamps.com/summer/">{og("summer.png", "Colorado town camp logos with the words Camp near you? Join the list")}
 {fav}{css}</head><body>
 {header}
 <main id="main" class="tp"><div class="wrap"><h1>Summer 2027 baseball camps</h1>
