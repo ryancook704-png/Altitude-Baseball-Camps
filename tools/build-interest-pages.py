@@ -33,11 +33,13 @@ def page(town):
     t = html.escape(town); s = slug(town)
     title = f'{t} Baseball Camps | Summer 2027'
     desc = f"Summer 2027 baseball camps are in the works. Get an email if we launch in {t}."
-    logo = root/'images/town-logos'/f'{s}.png'
+    # Gypsum's coach brands his camp Eagle Valley Baseball Camps (Cook, Dec 14)
+    lslug, lname = {'gypsum': ('eagle-valley', 'Eagle Valley Baseball Camps')}.get(s, (s, f'{t} Baseball Camps'))
+    logo = root/'images/town-logos'/f'{lslug}.png'
     if logo.exists():
         import struct
         w, h = struct.unpack('>II', logo.read_bytes()[16:24])
-        top = f'<img class="logo" src="/images/town-logos/{s}.png" alt="{t} Baseball Camps" width="{w}" height="{h}"><h1 class="sr">{t} Baseball Camps</h1>'
+        top = f'<img class="logo" src="/images/town-logos/{lslug}.png" alt="{lname}" width="{w}" height="{h}"><h1 class="sr">{lname}</h1>'
     else:
         top = f'<h1>{t} Baseball Camps</h1>'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
