@@ -9,6 +9,8 @@ head = head_common[:head_common.index('<title>')]
 fav = re.search(r'<link rel="preload".*?<link rel="stylesheet" href="/assets/style.css">', head_common, re.S).group(0)
 header = re.search(r'<a class="skip".*?</header>', head_common, re.S).group(0)
 footer = re.search(r'<footer>.*?</footer>', head_common, re.S).group(0)
+# Towns with a camp already running (Cook, Dec 15): page is a 'join the list for next summer' sign-up
+RUNNING = {'South Denver'}
 slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 CSS = """<style>
 .ti{background:var(--cream);min-height:calc(100vh - 260px);display:flex;align-items:center;padding:56px 0}
@@ -40,8 +42,17 @@ CSS = """<style>
 </style>"""
 def page(town):
     t = html.escape(town); s = slug(town)
+    run = town in RUNNING
     title = f'{t} Baseball Camps | Summer 2027'
-    desc = f"Summer 2027 baseball camps are in the works. Get an email if we launch in {t}."
+    desc = (f"{t} Baseball Camps is running now. Get an email when summer 2027 registration opens." if run
+            else f"Summer 2027 baseball camps are in the works. Get an email if we launch in {t}.")
+    lead = (f"{t} Baseball Camps is running now. Join the list and hear first when summer 2027 registration opens." if run
+            else f"Summer 2027 camps are in the works. Get an email if we launch in {t}.")
+    thanks = ("You'll be the first to hear when summer 2027 registration opens." if run
+              else f"If we launch in {t}, you'll be the first to hear.")
+    share = (f'<p class="sh">10% off your first camp</p><p>Text the link to friends. When 3 of them join, we\'ll email you a code for 10% off your first {t} camp.</p>' if run
+             else f'<p class="sh">10% off if we launch in {t}</p><p>Text the link to friends. When 3 of them join, we\'ll email you a code for 10% off your first camp. <b>The code only counts if a camp launches in {t}.</b></p>')
+    fine = ("Free, and doesn't hold a spot." if run else f"Free, and doesn't hold a spot. A camp in {t} isn't confirmed yet.")
     # Gypsum's coach brands his camp Eagle Valley Baseball Camps (Cook, Dec 14)
     lslug, lname = {'gypsum': ('eagle-valley', 'Eagle Valley Baseball Camps')}.get(s, (s, f'{t} Baseball Camps'))
     logo = root/'images/town-logos'/f'{lslug}.png'
@@ -57,15 +68,15 @@ def page(town):
 {fav}{CSS}</head><body>
 {header}
 <main id="main" class="ti"><div class="wrap"><div class="box">{top}
-<p class="lead">Summer 2027 camps are in the works. Get an email if we launch in {t}.</p>
-<form id="join" novalidate><input type="hidden" name="town" value="{t}"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="ref">
+<p class="lead">{lead}</p>
+<form id="join" novalidate{' data-running="1"' if run else ''}><input type="hidden" name="town" value="{t}"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="ref">
 <div class="hp" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <label class="sr" for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn" type="submit">Notify me</button></form>
 <p id="jerr" role="alert"></p>
-<p class="thanks" id="jmsg" tabindex="-1" hidden>You're on the list<span>If we launch in {t}, you'll be the first to hear.</span></p>
-<div class="share" id="share" hidden><p class="sh">10% off if we launch in {t}</p><p>Text the link to friends. When 3 of them join, we'll email you a code for 10% off your first camp. <b>The code only counts if a camp launches in {t}.</b></p>
+<p class="thanks" id="jmsg" tabindex="-1" hidden>You're on the list<span>{thanks}</span></p>
+<div class="share" id="share" hidden>{share}
 <div class="sbtns"><a class="btn" id="sms" href="#">Text friends</a><button class="btn alt" id="native" type="button" hidden>Share</button><button class="btn alt" id="copy" type="button">Copy link</button></div><p class="cnt" id="count"></p></div>
-<p class="fine">Free, and doesn't hold a spot. A camp in {t} isn't confirmed yet. We use your email only to tell you about camps near you. <a href="/privacy">Privacy</a></p>
+<p class="fine">{fine} We use your email only to tell you about camps near you. <a href="/privacy">Privacy</a></p>
 </div></div></main>
 {footer}
 <script>document.getElementById("y").textContent=new Date().getFullYear()</script><script src="/assets/interest.js"></script></body></html>
@@ -78,7 +89,7 @@ print(len(towns), 'pages')
 # /summer: link-in-bio page where a parent picks their town
 def index_page():
     items = []
-    for town in sorted(towns):
+    for town in sorted(t for t in towns if t not in RUNNING):
         t = html.escape(town); s = slug(town)
         lslug = {'gypsum': 'eagle-valley'}.get(s, s)
         img = (f'<img src="/images/town-logos/{lslug}.png" alt="" width="120" height="110" loading="lazy">'
@@ -97,6 +108,7 @@ def index_page():
 .tp #none{color:var(--mute)}
 .tp h2.run{font:700 1.15rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin:0 0 12px}
 .tp ul.live{margin-bottom:30px}
+.tp li small{font-size:.82rem;color:var(--clay);font-weight:600}
 .tp li em{font:600 .72rem/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#1f7a46;border-radius:999px;padding:5px 10px}
 @media(max-width:520px){.tp ul{grid-template-columns:1fr 1fr;gap:10px}.tp li img{width:84px}}
 </style>"""
@@ -108,7 +120,7 @@ def index_page():
 <main id="main" class="tp"><div class="wrap"><h1>Summer 2027 baseball camps</h1>
 <p class="lead">We're planning camps in towns across Colorado. Pick your town to get an email if we launch there.</p>
 <label class="sr" for="q">Find your town</label><input id="q" type="search" placeholder="Find your town" autocomplete="off">
-<h2 class="run">Running now</h2><ul class="live"><li data-n="boulder"><a href="https://boulderbaseballcamps.com" target="_blank" rel="noopener"><img src="/images/bbc-logo.png" alt="" width="120" height="110" loading="lazy"><span>Boulder</span><em>Running now</em></a></li></ul>
+<h2 class="run">Running now</h2><ul class="live"><li data-n="boulder"><a href="https://boulderbaseballcamps.com" target="_blank" rel="noopener"><img src="/images/bbc-logo.png" alt="" width="120" height="110" loading="lazy"><span>Boulder</span><em>Running now</em></a></li>{"".join(f'<li data-n="{html.escape(r).lower()}"><a href="/summer/{slug(r)}"><img src="/images/town-logos/{slug(r)}.png" alt="" width="120" height="110" loading="lazy"><span>{html.escape(r)}</span><em>Running now</em><small>Join the email list</small></a></li>' for r in sorted(RUNNING))}</ul>
 <h2 class="run">Join a town's list</h2><ul id="towns">{"".join(items)}</ul><p id="none" hidden>Don't see your town? Email <a href="mailto:info@altitudebaseballcamps.com">info@altitudebaseballcamps.com</a> and tell us where you are.</p>
 <p class="fine">Free, and doesn't hold a spot. No camp on this page is confirmed yet. <a href="/privacy">Privacy</a></p></div></main>
 {footer}

@@ -18,7 +18,9 @@ const META_PIXEL_ID = '';
   function showShare(code, friends, needed) {
     const box = document.getElementById('share'); if (!box) return;
     const url = location.origin + location.pathname + (code ? '?ref=' + encodeURIComponent(code) : '');
-    const text = "We're trying to get a summer baseball camp in " + town + ". Join the list, it's free: " + url;
+    const text = f.dataset.running
+      ? town + " Baseball Camps is running summer camps. Join the list for next summer, it's free: " + url
+      : "We're trying to get a summer baseball camp in " + town + ". Join the list, it's free: " + url;
     document.getElementById('sms').href = 'sms:?&body=' + encodeURIComponent(text);
     const nat = document.getElementById('native');
     if (navigator.share) { nat.hidden = false; nat.onclick = () => navigator.share({ text: text }).catch(() => {}); }
@@ -27,7 +29,7 @@ const META_PIXEL_ID = '';
     };
     if (code) {
       document.getElementById('count').textContent = friends >= needed
-        ? 'Your code is unlocked. Check your email. It counts only if a camp launches in ' + town + '.'
+        ? 'Your code is unlocked. Check your email.' + (f.dataset.running ? '' : ' It counts only if a camp launches in ' + town + '.')
         : 'Friends joined so far: ' + (friends || 0) + ' of ' + needed + '.';
     }
     box.hidden = false;
