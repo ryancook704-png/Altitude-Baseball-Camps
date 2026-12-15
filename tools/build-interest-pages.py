@@ -63,3 +63,43 @@ out = root/'summer'; out.mkdir(exist_ok=True)
 for t in towns:
     (out/f'{slug(t)}.html').write_text(page(t))
 print(len(towns), 'pages')
+
+# /summer: link-in-bio page where a parent picks their town
+def index_page():
+    items = []
+    for town in sorted(towns):
+        t = html.escape(town); s = slug(town)
+        lslug = {'gypsum': 'eagle-valley'}.get(s, s)
+        img = (f'<img src="/images/town-logos/{lslug}.png" alt="" width="120" height="110" loading="lazy">'
+               if (root/'images/town-logos'/f'{lslug}.png').exists() else '')
+        items.append(f'<li data-n="{t.lower()}"><a href="/summer/{s}">{img}<span>{t}</span></a></li>')
+    css = """<style>
+.tp{background:var(--cream);padding:52px 0 64px}
+.tp h1{font:700 clamp(2.2rem,6vw,3.4rem)/1.02 var(--display);text-transform:uppercase;letter-spacing:.015em;color:var(--navy);margin:0 0 12px}
+.tp .lead{font-size:1.12rem;line-height:1.5;color:var(--ink);max-width:36em;margin:0 0 22px}
+.tp input{max-width:360px;margin:0 0 26px}
+.tp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tp li a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--navy);font:700 .95rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;text-align:center;height:100%}
+.tp li a:hover{border-color:var(--clay)}
+.tp li img{width:96px;height:auto}
+.tp .fine{font-size:.85rem;color:var(--mute);margin:26px 0 0}
+.tp #none{color:var(--mute)}
+@media(max-width:520px){.tp ul{grid-template-columns:1fr 1fr;gap:10px}.tp li img{width:84px}}
+</style>"""
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summer 2027 baseball camps | Altitude Baseball</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Summer 2027 baseball camps are in the works across Colorado. Pick your town to get an email if we launch there.">
+<meta property="og:title" content="Summer 2027 baseball camps"><meta property="og:description" content="Pick your town to get an email if we launch there."><meta property="og:type" content="website"><meta property="og:url" content="https://www.altitudebaseballcamps.com/summer">
+{fav}{css}</head><body>
+{header}
+<main id="main" class="tp"><div class="wrap"><h1>Summer 2027 baseball camps</h1>
+<p class="lead">We're planning camps in towns across Colorado. Pick your town to get an email if we launch there.</p>
+<label class="sr" for="q">Find your town</label><input id="q" type="search" placeholder="Find your town" autocomplete="off">
+<ul id="towns">{"".join(items)}</ul><p id="none" hidden>Don't see your town? Email <a href="mailto:info@altitudebaseballcamps.com">info@altitudebaseballcamps.com</a> and tell us where you are.</p>
+<p class="fine">Free, and doesn't hold a spot. No camp on this page is confirmed yet. <a href="/privacy">Privacy</a></p></div></main>
+{footer}
+<script>document.getElementById("y").textContent=new Date().getFullYear();
+const q=document.getElementById("q"),li=[...document.querySelectorAll("#towns li")],none=document.getElementById("none");
+q.addEventListener("input",()=>{{const v=q.value.trim().toLowerCase();let n=0;li.forEach(l=>{{const m=l.dataset.n.includes(v);l.hidden=!m;n+=m}});none.hidden=n>0}});</script></body></html>
+'''
+(out/'index.html').write_text(index_page())
+print('index page')
