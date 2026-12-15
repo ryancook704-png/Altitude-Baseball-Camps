@@ -42,7 +42,8 @@ nav a:hover,nav a[aria-current]{color:#fff;border-bottom-color:var(--ember)}
 /* buttons */
 .btn{display:inline-block;background:var(--clay);color:#fff;text-decoration:none;font:500 1rem var(--display);letter-spacing:.14em;text-transform:uppercase;padding:14px 30px;border-radius:999px;border:2px solid var(--clay);cursor:pointer}
 .btn:hover{background:var(--clay-d);border-color:var(--clay-d)}
-.btn.ghost{background:transparent;border-color:#fff}.btn.ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn.ghost{background:transparent;border-color:#fff}
+.btn.line{background:transparent;color:var(--clay-d)}.btn.line:hover{background:var(--clay-d);color:#fff}.btn.ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
 
 /* stats */
 .stats{background:var(--cream);border-bottom:1px solid var(--line)}
