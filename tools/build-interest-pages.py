@@ -11,6 +11,12 @@ header = re.search(r'<a class="skip".*?</header>', head_common, re.S).group(0)
 footer = re.search(r'<footer>.*?</footer>', head_common, re.S).group(0)
 # Towns with a camp already running (Cook, Dec 15): page is a 'join the list for next summer' sign-up
 RUNNING = {'South Denver'}
+fav = re.sub(r'<meta property="og:image".*?<meta name="twitter:card"[^>]*>', '', fav, flags=re.S)
+OGV = '3'  # bump after rebuilding images/og (node tools/build-og-cards.js) so iMessage/Facebook refetch
+def og(img, alt):
+    u = f'https://www.altitudebaseballcamps.com/images/og/{img}?v={OGV}'
+    return (f'<meta property="og:image" content="{u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="{alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{u}">')
 slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 CSS = """<style>
 .ti{background:var(--cream);min-height:calc(100vh - 260px);display:flex;align-items:center;padding:56px 0}
@@ -64,7 +70,7 @@ def page(town):
         top = f'<h1>{t} Baseball Camps</h1>'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="{desc}">
-<meta property="og:title" content="{t} Baseball Camps"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://www.altitudebaseballcamps.com/summer/{s}">
+<meta property="og:title" content="{'Join the ' + t + ' Baseball Camps list' if run else 'Summer baseball camp in ' + t + '?'}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://www.altitudebaseballcamps.com/summer/{s}">{og(f"summer-{s}.png", f"{lname} logo with the words Join the list")}
 {fav}{CSS}</head><body>
 {header}
 <main id="main" class="ti"><div class="wrap"><div class="box">{top}
@@ -114,7 +120,7 @@ def index_page():
 </style>"""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Summer 2027 baseball camps | Altitude Baseball</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Summer 2027 baseball camps are in the works across Colorado. Pick your town to get an email if we launch there.">
-<meta property="og:title" content="Summer 2027 baseball camps"><meta property="og:description" content="Pick your town to get an email if we launch there."><meta property="og:type" content="website"><meta property="og:url" content="https://www.altitudebaseballcamps.com/summer">
+<meta property="og:title" content="Summer 2027 baseball camps"><meta property="og:description" content="Pick your town to get an email if we launch there."><meta property="og:type" content="website"><meta property="og:url" content="https://www.altitudebaseballcamps.com/summer">{og("summer.png", "Colorado town camp logos with the words Camp near you? Join the list")}
 {fav}{css}</head><body>
 {header}
 <main id="main" class="tp"><div class="wrap"><h1>Summer 2027 baseball camps</h1>
