@@ -1,12 +1,6 @@
-Erie
-Greeley
 Broomfield
-Loveland
-Brighton
-Pueblo
 Commerce City
 Highlands Ranch
-Gypsum
 Centennial
 Louisville
 Thornton
@@ -35,7 +29,6 @@ Frederick
 Steamboat Springs
 Littleton
 Canon City
-Cortez
 Severance
 Evergreen
 Timnath
@@ -48,3 +41,10 @@ Montrose
 Estes Park
 Woodland Park
 Fruita
+Wheat Ridge
+Grand Junction
+Aspen
+Carbondale
+Edwards
+Englewood
+Rifle
