@@ -56,8 +56,8 @@ def page(town):
             else f"Summer 2027 camps are in the works. Get an email if we launch in {t}.")
     thanks = ("You'll be the first to hear when summer 2027 registration opens." if run
               else f"If we launch in {t}, you'll be the first to hear.")
-    share = (f'<p class="sh">10% off your first camp</p><p>Text the link to friends. When 3 of them join, we\'ll email you a code for 10% off your first {t} camp.</p>' if run
-             else f'<p class="sh">10% off if we launch in {t}</p><p>Text the link to friends. When 3 of them join, we\'ll email you a code for 10% off your first camp. <b>The code only counts if a camp launches in {t}.</b></p>')
+    share = (f'<p class="sh">10% off your first camp</p><p>Know other baseball families? Text them your link. When 3 of them join, we\'ll email you a code for 10% off your first {t} camp.</p>' if run
+             else f'<p class="sh">Help bring camp to {t}</p><p>The more families who join, the better {t}\'s chances. Text your link to a few friends. When 3 of them join, we\'ll email you a code for 10% off your first camp. <b>The code only counts if a camp launches in {t}.</b></p>')
     fine = ("Free, and doesn't hold a spot." if run else f"Free, and doesn't hold a spot. A camp in {t} isn't confirmed yet.")
     # Gypsum's coach brands his camp Eagle Valley Baseball Camps (Cook, Dec 14)
     lslug, lname = {'gypsum': ('eagle-valley', 'Eagle Valley Baseball Camps')}.get(s, (s, f'{t} Baseball Camps'))

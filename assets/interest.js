@@ -19,8 +19,8 @@ const META_PIXEL_ID = '';
     const box = document.getElementById('share'); if (!box) return;
     const url = location.origin + location.pathname + (code ? '?ref=' + encodeURIComponent(code) : '');
     const text = f.dataset.running
-      ? town + " Baseball Camps is running summer camps. Join the list for next summer, it's free: " + url
-      : "We're trying to get a summer baseball camp in " + town + ". Join the list, it's free: " + url;
+      ? "Hey! " + town + " Baseball Camps runs summer baseball camps near us. Get on the list to hear first when 2027 registration opens. It's free and takes 10 seconds: " + url
+      : "Hey! Altitude Baseball Camps wants to bring a summer baseball camp to " + town + " in 2027, but only if enough families sign up. If your kid would love it, add your email here. It's free and takes 10 seconds: " + url;
     document.getElementById('sms').href = 'sms:?&body=' + encodeURIComponent(text);
     const nat = document.getElementById('native');
     if (navigator.share) { nat.hidden = false; nat.onclick = () => navigator.share({ text: text }).catch(() => {}); }
